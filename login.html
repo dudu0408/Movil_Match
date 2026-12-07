@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · MovilMatch</title>
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .mensaje { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
+    .mensaje--error { background: #fde8e8; color: #8a1c1c; border: 1px solid #f5b5b5; }
+    .mensaje--ok { background: #e6f4ea; color: #1e5b2f; border: 1px solid #a8d5b5; }
+  </style>
+</head>
+<body>
+  <div class="login">
+    <section class="login__izq">
+      <a class="regresar" href="index.html">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M15 18l-6-6 6-6"/></svg>
+        Regresar
+      </a>
+      <div class="logo">
+        <h1>MovilMatch</h1>
+        <img src="logo.png" alt="Logo de MovilMatch">
+      </div>
+    </section>
+
+    <section class="login__der">
+      <div class="tarjeta">
+        <h2>Iniciar Sesión</h2>
+        <div id="mensaje" class="mensaje" role="alert" hidden></div>
+        <form id="form-login" action="login.php" method="post" novalidate>
+          <label for="usuario">Nombre de usuario</label>
+          <input type="text" id="usuario" name="usuario" placeholder="tu_usuario" maxlength="20" autocomplete="username" required>
+
+          <label for="clave">Contraseña</label>
+          <div class="campo-clave">
+            <input type="password" id="clave" name="clave" placeholder="••••••••" required>
+            <button type="button" class="ojo" data-target="clave" aria-label="Mostrar contraseña">
+            </button>
+          </div>
+          <a class="enlace-olvido" href="#">¿Has olvidado tu contraseña?</a>
+
+          <div class="acciones">
+            <button type="submit" class="btn btn-primario">Iniciar sesión</button>
+            <p>¿No tienes cuenta?</p>
+            <a href="registro.html" class="btn btn-secundario">Registrarse</a>
+            <button type="button" class="btn-idioma">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+              Cambiar idioma
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script src="auth.js"></script>
+</body>
+</html>

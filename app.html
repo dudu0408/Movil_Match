@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MovilMatch</title>
+
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+
+<div class="app">
+
+  
+  <header class="cabecera">
+    <div class="marca">
+      <div class="logo-caja" id="logo-caja" title="Logo">
+        <img src="logo.png" alt="Logo de MovilMatch">
+      </div>
+      <h1 class="nombre-app">MovilMatch</h1>
+    </div>
+
+    <button class="avatar" id="boton-perfil" title="Perfil"><i class="fa-solid fa-user"></i></button>
+  </header>
+
+  <div class="cuerpo">
+
+    <aside class="menu">
+      <p class="menu-titulo" data-i18n="menu_descubrir">Descubrir</p>
+      <button class="menu-item" id="menu-inicio"><i class="fa-solid fa-house icono-menu"></i> <span data-i18n="menu_inicio">Inicio</span></button>
+      <button class="menu-item" id="menu-buscar"><i class="fa-solid fa-magnifying-glass icono-menu"></i> <span data-i18n="menu_buscar">Buscar</span></button>
+      <button class="menu-item" id="menu-ubicacion"><i class="fa-solid fa-location-dot icono-menu"></i> <span data-i18n="menu_ubicacion">Ubicación</span></button>
+      <button class="menu-item" id="menu-todas-rutas"><i class="fa-solid fa-ranking-star icono-menu"></i> <span data-i18n="menu_todas">Rutas</span></button>
+
+      <p class="menu-titulo" data-i18n="menu_biblioteca">Biblioteca</p>
+      <button class="menu-item" id="menu-lugares"><i class="fa-solid fa-bookmark icono-menu"></i> <span data-i18n="menu_lugares">Lugares guardados</span></button>
+      <button class="menu-item" id="menu-rutas"><i class="fa-solid fa-route icono-menu"></i> <span data-i18n="menu_rutas">Mis rutas</span></button>
+      <button class="menu-item" id="menu-movilpoints"><i class="fa-solid fa-coins icono-menu"></i> <span data-i18n="menu_movilpoints">MovilPoints</span></button>
+      <button class="menu-item" id="menu-perfil"><i class="fa-solid fa-user icono-menu"></i> <span data-i18n="menu_perfil">Perfil</span></button>
+      <button class="menu-item" id="menu-idioma"><i class="fa-solid fa-globe icono-menu"></i> <span data-i18n="menu_idioma">Idioma</span></button>
+      <button class="menu-item" id="menu-conocenos"><i class="fa-solid fa-circle-info icono-menu"></i> <span data-i18n="menu_conocenos">Conócenos</span></button>
+    </aside>
+
+    <main class="contenido" id="contenido">
+
+      <div class="encabezado oculto" id="encabezado">
+        <div>
+          <h2 class="titulo-grande" id="titulo-vista"></h2>
+          <p class="subtitulo" id="subtitulo-vista"></p>
+        </div>
+      </div>
+
+      <section id="vista-inicio">
+        <div class="dos-columnas solo-mapa" id="columnas-inicio">
+
+          <div class="mapa-contenedor">
+            <div id="mapa-inicio" class="mapa mapa-grande"></div>
+
+            <div class="barra-busqueda">
+              <i class="fa-solid fa-magnifying-glass lupa"></i>
+              <input type="text" id="destino" data-i18n-ph="ph_destino" placeholder="Ingresa tu destino" autocomplete="off" readonly>
+
+              <div class="categorias oculto" id="categorias-busqueda">
+                <button class="categoria" data-cat="hoteles" title="Hoteles"><i class="fa-solid fa-hotel"></i></button>
+                <button class="categoria" data-cat="comida" title="Comida"><i class="fa-solid fa-utensils"></i></button>
+                <button class="categoria" data-cat="transporte" title="Transporte"><i class="fa-solid fa-bus"></i></button>
+                <button class="categoria" data-cat="casa" title="Casa"><i class="fa-solid fa-house-chimney"></i></button>
+              </div>
+            </div>
+
+            <div class="definir-ruta oculto" id="panel-definir-ruta">
+              <p class="definir-titulo" data-i18n="definir_ruta">Definir ruta</p>
+              <input type="text" id="origen" data-i18n-ph="ph_origen_manual" placeholder="Escribe tu origen">
+              <button class="boton" id="boton-ruta" data-i18n="btn_ruta">Seleccionar preferencias</button>
+            </div>
+          </div>
+
+          <div class="tarjeta panel-preferencias oculto" id="panel-preferencias-container">
+            <h3 data-i18n="pref_titulo">Preferencias de viaje</h3>
+            <p class="subtitulo" data-i18n="pref_sub">Elige qué priorizar en tu ruta. Puedes combinar más de una opción.</p>
+
+            <div class="seleccion-actual">
+              <div>
+                <strong data-i18n="sel_actual">Selección actual</strong><br>
+                <small id="texto-seleccion">Ninguna</small>
+              </div>
+              <span class="etiqueta" id="contador">0</span>
+            </div>
+
+            <button class="preferencia" data-pref="tiempo">
+              <span class="pref-icono"><i class="fa-solid fa-clock"></i></span>
+              <span class="pref-texto"><strong data-i18n="pref_tiempo">Tiempo</strong><small data-i18n="pref_tiempo_d"></small></span>
+              <span class="pref-check"></span>
+            </button>
+
+            <button class="preferencia" data-pref="salud">
+              <span class="pref-icono"><i class="fa-solid fa-heart-pulse"></i></span>
+              <span class="pref-texto"><strong data-i18n="pref_salud">Salud</strong><small data-i18n="pref_salud_d"></small></span>
+              <span class="pref-check"></span>
+            </button>
+
+            <button class="preferencia" data-pref="seguridad">
+              <span class="pref-icono"><i class="fa-solid fa-shield-halved"></i></span>
+              <span class="pref-texto"><strong data-i18n="pref_seguridad">Seguridad</strong><small data-i18n="pref_seguridad_d"></small></span>
+              <span class="pref-check"></span>
+            </button>
+
+            <button class="preferencia" data-pref="comodidad">
+              <span class="pref-icono"><i class="fa-solid fa-couch"></i></span>
+              <span class="pref-texto"><strong data-i18n="pref_comodidad">Comodidad</strong><small data-i18n="pref_comodidad_d"></small></span>
+              <span class="pref-check"></span>
+            </button>
+
+            <div class="continuar">
+              <p><strong data-i18n="continuamos">¿Continuamos?</strong><br><small data-i18n="continuamos_d"></small></p>
+              <button class="boton boton-chico" id="boton-continuar" data-i18n="continuar">Continuar</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Resultados -->
+      <section id="vista-resultados" class="oculto">
+        <div class="dos-columnas">
+
+          <div>
+            <h3 data-i18n="mapa_resultados">Mapa de resultados</h3>
+            <p class="subtitulo" data-i18n="mapa_resultados_sub"></p>
+            <div class="mapa-resultados">
+              <div id="mapa-resultados" class="mapa"></div>
+            </div>
+          </div>
+
+          <div class="tarjeta panel-preferencias">
+            <h3 data-i18n="comparativa">Comparativa de rutas</h3>
+            <p class="subtitulo" id="texto-presupuesto"></p>
+
+            <div id="lista-rutas"></div>
+
+            <div class="por-que" id="justificacion"></div>
+
+            <div class="ahorro">
+              <p id="texto-ahorro"></p>
+              <button class="boton" id="boton-seleccionar" data-i18n="seleccionar">Seleccionar ruta</button>
+              <div class="acciones-extra">
+                <button class="enlace" id="boton-cambiar-presupuesto" data-i18n="cambiar_pres">Cambiar presupuesto</button>
+                <button class="enlace" id="boton-volver" data-i18n="volver">Volver al inicio</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="vista-categoria" class="oculto">
+        <div class="rejilla" id="lista-categoria"></div>
+      </section>
+
+      <section id="vista-lugares" class="oculto">
+        <div class="rejilla" id="lista-lugares"></div>
+        <p class="vacio oculto" id="vacio-lugares" data-i18n="vacio_lugares"></p>
+      </section>
+
+      <section id="vista-todasrutas" class="oculto">
+        <div class="rejilla" id="lista-todas-rutas"></div>
+      </section>
+
+      <section id="vista-rutas" class="oculto">
+        <div class="rejilla" id="lista-mis-rutas"></div>
+        <p class="vacio oculto" id="vacio-rutas" data-i18n="vacio_rutas"></p>
+      </section>
+
+      <section id="vista-movilpoints" class="oculto">
+        <div class="tarjeta panel-preferencias puntos-resumen">
+          <div class="estadistica"><span id="puntos-total">0</span><small data-i18n="total_puntos">MovilPoints acumulados</small></div>
+        </div>
+        <div class="rejilla" id="lista-movilpoints"></div>
+        <p class="vacio oculto" id="vacio-movilpoints" data-i18n="vacio_movilpoints"></p>
+      </section>
+
+      <section id="vista-perfil" class="oculto">
+        <div class="dos-columnas">
+
+          <div class="tarjeta formulario">
+            <label for="p-nombre" data-i18n="p_nombre">Nombre</label>
+            <input type="text" id="p-nombre" readonly>
+
+            <label for="p-apellidos" data-i18n="p_apellidos">Apellidos</label>
+            <input type="text" id="p-apellidos" readonly>
+
+            <label for="p-usuario" data-i18n="p_usuario">Nombre de usuario</label>
+            <input type="text" id="p-usuario" readonly>
+
+            <label for="p-correo" data-i18n="p_correo">Correo electrónico</label>
+            <input type="text" id="p-correo" readonly>
+
+            <label for="p-sexo" data-i18n="p_sexo">Sexo</label>
+            <input type="text" id="p-sexo" readonly>
+
+            <label for="p-estado" data-i18n="p_estado">Estado</label>
+            <input type="text" id="p-estado" readonly>
+
+            <label for="p-edad" data-i18n="p_edad">Edad</label>
+            <input type="text" id="p-edad" readonly>
+
+            <label for="p-direccion" data-i18n="p_direccion">Dirección de casa</label>
+            <input type="text" id="p-direccion">
+
+            <label for="p-presupuesto" data-i18n="p_presupuesto">Presupuesto habitual (MXN)</label>
+            <input type="number" id="p-presupuesto" min="1">
+
+            <p class="error" id="error-perfil"></p>
+            <button class="boton" id="guardar-perfil" data-i18n="guardar_cambios">Guardar cambios</button>
+            <button type="button" class="boton boton-cerrar" id="cerrar-sesion"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="cerrar_sesion">Cerrar sesión</span></button>
+          </div>
+
+          <div class="tarjeta panel-preferencias">
+            <h3 data-i18n="p_resumen">Tu actividad</h3>
+            <div class="estadistica"><span id="stat-lugares">0</span><small data-i18n="stat_lugares">lugares guardados</small></div>
+            <div class="estadistica"><span id="stat-rutas">0</span><small data-i18n="stat_rutas">rutas guardadas</small></div>
+            <div class="estadistica"><span id="stat-puntos">0</span><small data-i18n="total_puntos">MovilPoints acumulados</small></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Idioma -->
+      <section id="vista-idioma" class="oculto">
+        <div class="tarjeta formulario">
+          <button class="idioma-opcion" id="idioma-es"><i class="fa-solid fa-globe"></i> Español</button>
+          <button class="idioma-opcion" id="idioma-en"><i class="fa-solid fa-globe"></i> English</button>
+        </div>
+      </section>
+
+      <section id="vista-conocenos" class="oculto">
+        <div class="conocenos">
+
+          <div class="tarjeta conocenos-bloque">
+            <h3><i class="fa-solid fa-compass"></i> <span data-i18n="con_quienes_t">¿Quiénes somos?</span></h3>
+            <p data-i18n="con_quienes_p"></p>
+          </div>
+
+          <div class="tarjeta conocenos-bloque">
+            <h3><i class="fa-solid fa-bullseye"></i> <span data-i18n="con_mision_t">Nuestra misión</span></h3>
+            <p data-i18n="con_mision_p"></p>
+          </div>
+
+          <div class="tarjeta conocenos-bloque conocenos-ancho">
+            <h3><i class="fa-solid fa-users"></i> <span data-i18n="con_equipo_t">Nuestro equipo</span></h3>
+            <div class="equipo">
+              <div class="integrante">
+                <div class="foto-integrante"><i class="fa-solid fa-user"></i></div>
+                <strong>Galindo Montiel Arantxa</strong>
+                <small data-i18n="con_rol">Desarrolladora</small>
+              </div>
+              <div class="integrante">
+                <div class="foto-integrante"><i class="fa-solid fa-user"></i></div>
+                <strong>Martínez Plata Dulce Camila</strong>
+                <small data-i18n="con_rol">Desarrolladora</small>
+              </div>
+              <div class="integrante">
+                <div class="foto-integrante"><i class="fa-solid fa-user"></i></div>
+                <strong>Rivera Piedras Frida Mariana</strong>
+                <small data-i18n="con_rol">Desarrolladora</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tarjeta conocenos-bloque conocenos-ancho">
+            <h3><i class="fa-solid fa-envelope"></i> <span data-i18n="con_contacto_t">Contacto</span></h3>
+            <p><i class="fa-solid fa-envelope"></i> movilmatch@gmail.com</p>
+            <p><i class="fa-brands fa-instagram"></i> @movilmatch.tlx</p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-contenedor">
+
+      <div class="footer-info">
+        <a href="mailto:contacto@tu-dominio.com" class="footer-item">
+          <i class="fa-solid fa-envelope"></i>
+          <span>movilmatch@gmail.com</span>
+        </a>
+
+        <a href="https://instagram.com/tu_usuario" target="_blank" rel="noopener noreferrer" class="footer-item">
+          <i class="fa-brands fa-instagram"></i>
+          <span>@movilmatch.tlx</span>
+        </a>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-nombres">
+        Desarrollado por: <span class="team-nombres"> Galindo Montiel Arantxa, Martínez Plata Dulce Camila & Rivera Piedras Frida Mariana</span>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Todos los derechos reservados.
+      </div>
+
+    </div>
+  </footer>
+
+</div>
+
+<div class="fondo-modal oculto" id="modal-permiso">
+  <div class="modal">
+    <div class="modal-icono"><i class="fa-solid fa-location-dot"></i></div>
+    <h3 data-i18n="permiso_titulo"></h3>
+    <p data-i18n="permiso_texto"></p>
+    <button class="opcion azul" id="permitir-app" data-i18n="permitir_app"></button>
+    <button class="opcion" id="permitir-vez" data-i18n="permitir_vez"></button>
+    <button class="opcion" id="no-permitir" data-i18n="no_permitir"></button>
+  </div>
+</div>
+
+<div class="fondo-modal oculto" id="modal-presupuesto">
+  <div class="modal">
+    <div class="modal-icono"><i class="fa-solid fa-money-bill-wave"></i></div>
+    <h3 data-i18n="pres_titulo"></h3>
+    <p data-i18n="pres_texto"></p>
+
+    <label for="pres-min" data-i18n="pres_min"></label>
+    <input type="number" id="pres-min" min="0" placeholder="Ej. 0">
+
+    <label for="pres-max" data-i18n="pres_max"></label>
+    <input type="number" id="pres-max" min="1" placeholder="Ej. 50">
+
+    <div class="montos-rapidos">
+      <button class="monto" data-monto="20">$20</button>
+      <button class="monto" data-monto="50">$50</button>
+      <button class="monto" data-monto="100">$100</button>
+    </div>
+
+    <label data-i18n="pres_pago"></label>
+    <div class="pagos">
+      <button class="pago activo" data-pago="efectivo"><i class="fa-solid fa-money-bill"></i> <span data-i18n="pago_efectivo">Efectivo</span></button>
+      <button class="pago" data-pago="tarjeta"><i class="fa-solid fa-credit-card"></i> <span data-i18n="pago_tarjeta">Tarjeta</span></button>
+    </div>
+
+    <p class="error" id="error-presupuesto"></p>
+
+    <button class="boton" id="ver-resultados" data-i18n="ver_rutas"></button>
+    <button class="enlace" id="cancelar-presupuesto" data-i18n="cancelar"></button>
+  </div>
+</div>
+
+<div class="fondo-modal oculto" id="modal-calificar">
+  <div class="modal">
+    <div class="modal-icono"><i class="fa-solid fa-star"></i></div>
+    <h3 id="calif-titulo"></h3>
+    <p id="calif-sub" data-i18n="calif_texto"></p>
+
+    <div class="estrellas-input" id="estrellas-input" role="radiogroup">
+      <button type="button" data-valor="1" aria-label="1"><i class="fa-regular fa-star"></i></button>
+      <button type="button" data-valor="2" aria-label="2"><i class="fa-regular fa-star"></i></button>
+      <button type="button" data-valor="3" aria-label="3"><i class="fa-regular fa-star"></i></button>
+      <button type="button" data-valor="4" aria-label="4"><i class="fa-regular fa-star"></i></button>
+      <button type="button" data-valor="5" aria-label="5"><i class="fa-regular fa-star"></i></button>
+    </div>
+
+    <label for="calif-comentario" data-i18n="calif_comentario"></label>
+    <textarea id="calif-comentario" maxlength="500" rows="3" data-i18n-ph="calif_ph"></textarea>
+
+    <p class="error" id="error-calif"></p>
+
+    <button class="boton" id="enviar-calif" data-i18n="calif_enviar"></button>
+    <button class="enlace" id="cancelar-calif" data-i18n="calif_luego"></button>
+  </div>
+</div>
+
+<div id="aviso" class="aviso oculto"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'"></script>
+<script src="script.js"></script>
+</body>
+</html>

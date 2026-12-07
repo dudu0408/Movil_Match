@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta · MovilMatch</title>
+  <link rel="stylesheet" href="auth.css">
+  <style>
+    .mensaje { margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
+    .mensaje--error { background: #fde8e8; color: #8a1c1c; border: 1px solid #f5b5b5; }
+    .mensaje--ok { background: #e6f4ea; color: #1e5b2f; border: 1px solid #a8d5b5; }
+  </style>
+</head>
+<body class="registro">
+  <header class="encabezado">
+    <img src="logo.png" alt="Logo de MovilMatch">
+    <span>MovilMatch</span>
+    <a class="regresar" href="index.html">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M15 18l-6-6 6-6"/></svg>
+      Regresar
+    </a>
+  </header>
+
+  <main>
+    <div class="tarjeta">
+      <h2>Crea una cuenta</h2>
+      <div id="mensaje" class="mensaje" role="alert" hidden></div>
+      <form id="form-registro" action="registro.php" method="post" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="correo">Ingresa tu correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="correoelectrónico@dominio.com" maxlength="150" required>
+
+            <label for="nombre">Nombre Completo</label>
+            <input type="text" id="nombre" name="nombre" maxlength="80" required>
+
+            <label for="apellidos">Apellidos</label>
+            <input type="text" id="apellidos" name="apellidos" maxlength="80" required>
+
+            <label for="usuario">Nombre de usuario</label>
+            <input type="text" id="usuario" name="usuario" maxlength="20" required>
+
+            <label for="clave">Contraseña</label>
+            <input type="password" id="clave" name="clave" maxlength="72" required>
+          </div>
+
+          <div>
+            <label for="clave2">Confirma la contraseña</label>
+            <input type="password" id="clave2" name="clave2" maxlength="72" required>
+
+            <label>Sexo</label>
+            <div class="caja-opciones">
+              <label><input type="radio" name="sexo" value="femenino" required> Femenino</label>
+              <label><input type="radio" name="sexo" value="masculino"> Masculino</label>
+            </div>
+
+            <label>Tipo de usuario</label>
+            <div class="caja-opciones">
+              <label><input type="radio" name="tipo" value="administrador" required> Administrador</label>
+              <label><input type="radio" name="tipo" value="general"> General</label>
+            </div>
+
+            <div class="fila-doble">
+              <div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                  <option>Tlaxcala</option>
+                  <option>Puebla</option>
+                  <option>Hidalgo</option>
+                  <option>México</option>
+                  <option>Veracruz</option>
+                </select>
+              </div>
+              <div>
+                <label for="edad">Edad</label>
+                <select id="edad" name="edad"></select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pie-form">
+          <div>
+            <p>¿Ya tienes cuenta?</p>
+            <a href="login.html" class="btn btn-secundario">Iniciar sesión</a>
+          </div>
+          <button type="submit" class="btn btn-primario">Registrarse</button>
+          <div class="terminos">
+            <input type="checkbox" id="acepto" name="acepto" value="1" required>
+            <label for="acepto">Aceptar nuestros <a href="#">Términos de servicio</a> y la <a href="#">Política de privacidad</a></label>
+          </div>
+          <button type="button" class="btn-idioma" style="grid-column:1/-1">Cambiar idioma</button>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
